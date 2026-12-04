@@ -4,11 +4,21 @@ vim.pack.add({
 })
 
 local flash = require("flash")
+
+-- 跳转标签顺序：越靠前的字符给越近的匹配
+-- 家行指法（左右手交替）→ 上行 → 下行，共 26 个字母
+local labels = "fjdkslaghtyrueiwoqpbnvmcxz"
+
 flash.setup({
+    labels = labels,
     modes = {
         char = {
             enabled = true, -- 增强 f/t/F/T 动作
             jump_labels = true,
+        },
+        -- treesitter 选择（S）用同一套顺序，保持手感一致
+        treesitter = {
+            labels = labels,
         },
     },
 })
