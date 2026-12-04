@@ -1,14 +1,21 @@
 -- telescope：模糊查找
-vim.api.nvim_create_autocmd("PackChanged", {
-    callback = function(ev)
-        if
-            ev.data.spec.name == "telescope-fzf-native.nvim"
-            and (ev.data.kind == "install" or ev.data.kind == "update")
-        then
-            vim.system({ "make" }, { cwd = ev.data.path }):wait()
-        end
-    end,
-})
+-- telescope-fzf-native 是 C 扩展，装完要本地编译（make + gcc）。
+-- 没有 make 的环境（比如没装工具链的原生 Windows）跳过编译，
+-- 下面加载扩展时用 pcall 兜底，回退到 telescope 默认 sorter（功能一样，只是慢点）。
+local fzf_buildable = vim.fn.executable("make") == 1
+
+if fzf_buildable then
+    vim.api.nvim_create_autocmd("PackChanged", {
+        callback = function(ev)
+            if
+                ev.data.spec.name == "telescope-fzf-native.nvim"
+                and (ev.data.kind == "install" or ev.data.kind == "update")
+            then
+                vim.system({ "make" }, { cwd = ev.data.path }):wait()
+            end
+        end,
+    })
+end
 
 vim.pack.add({
     "https://github.com/nvim-lua/plenary.nvim",
@@ -26,7 +33,9 @@ require("telescope").setup({
         },
     },
 })
-require("telescope").load_extension("fzf")
+if fzf_buildable then
+    pcall(require("telescope").load_extension, "fzf")
+end
 
 local builtin = require("telescope.builtin")
 local actions = require("telescope.actions")
