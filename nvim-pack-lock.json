@@ -1,0 +1,44 @@
+{
+    "plugins": {
+        "bufferline.nvim": {
+            "rev": "655133c3b4c3e5e05ec549b9f8cc2894ac6f51b3",
+            "src": "https://github.com/akinsho/bufferline.nvim"
+        },
+        "conform.nvim": {
+            "rev": "016802de402556da54c36bd7359b441266b01cdd",
+            "src": "https://github.com/stevearc/conform.nvim"
+        },
+        "flash.nvim": {
+            "rev": "fcea7ff883235d9024dc41e638f164a450c14ca2",
+            "src": "https://github.com/folke/flash.nvim"
+        },
+        "mini.pairs": {
+            "rev": "b1c5a726921b7a8c9321e9a7a208aa0571de5810",
+            "src": "https://github.com/nvim-mini/mini.pairs"
+        },
+        "neo-tree.nvim": {
+            "rev": "ffdf8d93c8db197a5cab072a18cc8da69d490b81",
+            "src": "https://github.com/nvim-neo-tree/neo-tree.nvim"
+        },
+        "nui.nvim": {
+            "rev": "10fc361835c856ba4233ef5ea135b919bf3dce97",
+            "src": "https://github.com/MunifTanjim/nui.nvim"
+        },
+        "nvim-web-devicons": {
+            "rev": "58447c1fca354bbf184425e4a8d01deecbd6f3c4",
+            "src": "https://github.com/nvim-tree/nvim-web-devicons"
+        },
+        "plenary.nvim": {
+            "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
+            "src": "https://github.com/nvim-lua/plenary.nvim"
+        },
+        "telescope-fzf-native.nvim": {
+            "rev": "b25b749b9db64d375d782094e2b9dce53ad53a40",
+            "src": "https://github.com/nvim-telescope/telescope-fzf-native.nvim"
+        },
+        "telescope.nvim": {
+            "rev": "073c000b1c9669f523448df488760c49f19d1c3a",
+            "src": "https://github.com/nvim-telescope/telescope.nvim"
+        }
+    }
+}
