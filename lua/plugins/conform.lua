@@ -7,7 +7,8 @@ require("conform").setup({
 	formatters_by_ft = {
 		-- 只保留 go：其余（stylua / rustfmt / zigfmt / shfmt）二进制都没装，
 		-- 留着只会在保存时刷 "Formatters unavailable for xxx file"
-		go = { "gofmt" },
+		-- goimports = gofmt + 自动增删 import（缺失的补上、没用的删掉）
+		go = { "goimports" },
 	},
 	format_on_save = {
 		timeout_ms = 500,
