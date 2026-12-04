@@ -14,8 +14,24 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
--- 只启用系统里装了的两个服务器（gopls / lua-language-server）
-vim.lsp.enable({ "lua_ls", "gopls" })
+-- 只启用系统里装了的服务器（gopls / lua-language-server / jails）
+local servers = { "lua_ls", "gopls" }
+
+-- jai：Jails（https://github.com/SogoCZE/Jails），LSP 走 stdio，需要 jai 编译器在 PATH 里
+-- nvim 没内置 *.jai 的文件类型，这里手动登记，否则服务器永远触发不了
+if vim.fn.executable("jails") == 1 then
+	vim.filetype.add({ extension = { jai = "jai" } })
+	vim.lsp.config("jai", {
+		cmd = { "jails" },
+		filetypes = { "jai" },
+		-- 项目里有 jails.json 就优先用它（里面可以指定 roots / local_modules / build_root），
+		-- 没 jails.json / 不是 git 仓库时，退到 Jai 项目的典型入口文件上
+		root_markers = { "jails.json", ".git", "build.jai", "main.jai" },
+	})
+	table.insert(servers, "jai")
+end
+
+vim.lsp.enable(servers)
 
 -- 诊断：行尾虚拟文本 + 下划线，主题里已有 Diagnostic* 配色
 -- signs 关掉：没开行号列，signs 会在左侧临时多出一列，导致整行文本左右横移
